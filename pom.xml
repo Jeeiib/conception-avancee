@@ -12,13 +12,15 @@
     <maven.compiler.source>21</maven.compiler.source>
     <maven.compiler.target>21</maven.compiler.target>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+    <!-- JDK 23+ ne lance plus les processeurs d annotations (Lombok) sans cette option -->
+    <maven.compiler.proc>full</maven.compiler.proc>
   </properties>
 
   <dependencies>
     <dependency>
       <groupId>org.projectlombok</groupId>
       <artifactId>lombok</artifactId>
-      <version>1.18.38</version>
+      <version>1.18.48</version>
       <scope>provided</scope>
     </dependency>
     <dependency>
