@@ -100,3 +100,17 @@ This project is licensed under the MIT License. See the LICENSE file at the repo
 
 ---
 Last updated: 2025-10-12
+
+## Outillage du dépôt
+
+Ce dépôt reprend les règles de mon socle ([Jeeiib/socle-web](https://github.com/Jeeiib/socle-web)), adaptées à Java :
+
+- **CI** (`.github/workflows/ci.yml`) : actionlint, puis `mvn verify` (tests JUnit et seuil de couverture JaCoCo de 80 % des lignes, bloquant).
+- **Sécurité** (`.github/workflows/security.yml`) : gitleaks sur tout l'historique, Semgrep (`p/java`), CodeQL. Relancé chaque lundi.
+- **Dépendances** : Dependabot (Maven et GitHub Actions), fusion automatique des mineures et correctifs une fois la CI verte.
+- **Branche `main` protégée** (`.github/rulesets/main.json`, appliqué par `scripts/appliquer-ruleset.sh`) : PR obligatoire, squash seul, checks `actionlint` et `tests` requis.
+- **Commits** : Conventional Commits, vérifiés par le hook `commit-msg`. Après un clone, activer les hooks une fois :
+
+```bash
+git config core.hooksPath .githooks
+```
