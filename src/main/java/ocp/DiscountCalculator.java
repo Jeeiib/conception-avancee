@@ -1,14 +1,15 @@
 package ocp;
 
+import java.util.Objects;
+
+/**
+ * Calcule une remise sans connaître les types de clients : il délègue à la règle reçue.
+ * Un nouveau type de client ne demande donc aucune modification de cette classe.
+ */
 public class DiscountCalculator {
 
-    public double computeDiscount(String customerType, double amount) {
-        if (customerType == null) return 0.0;
-      return switch (customerType.toUpperCase()) {
-        case "STANDARD" -> 0.0;
-        case "PREMIUM" -> amount * 0.10;
-        case "VIP" -> amount * 0.20;
-        default -> 0.0;
-      };
+    public double computeDiscount(DiscountPolicy policy, double amount) {
+        Objects.requireNonNull(policy, "La règle de remise est obligatoire (StandardDiscount pour aucune remise)");
+        return policy.apply(amount);
     }
 }
