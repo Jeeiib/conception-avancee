@@ -1,7 +1,10 @@
 package srp;
 
-import java.io.PrintWriter;
-
+/**
+ * Une facture : ses données et ce qu'elle sait dire d'elle-même.
+ * Elle ne sait ni s'enregistrer ni s'envoyer : ce sont deux autres raisons de changer,
+ * confiées à {@link InvoiceFileStorage} et à {@link EmailService}.
+ */
 public class Invoice {
     private final String customer;
     private final double amount;
@@ -13,14 +16,5 @@ public class Invoice {
 
     public String summary() {
         return customer + " owes " + amount;
-    }
-
-    public void saveToFile(String path) {
-        try (PrintWriter w = new java.io.PrintWriter(path)) { w.println(summary()); }
-        catch (Exception e) { throw new RuntimeException(e); }
-    }
-
-    public void sendEmail(String to) {
-        System.out.println("Email to " + to + ": " + summary());
     }
 }

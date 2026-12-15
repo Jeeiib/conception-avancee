@@ -101,6 +101,13 @@ This project is licensed under the MIT License. See the LICENSE file at the repo
 ---
 Last updated: 2025-10-12
 
+## Kata SOLID
+
+Le dépôt contient aussi les exercices Java du kata [java-solid-kata](https://github.com/foreach-academy-2026/java-solid-kata), un paquet par principe : `srp`, `ocp`, `lsp`, `isp`, `dip`. Chaque exercice part d'un code qui viole le principe, et ses tests (`<Principe>RefactoTest`) vérifient le refactoring.
+
+- Lancer un principe : `mvn -q -Dtest=SrpRefactoTest test`
+- Lancer tout : `mvn verify`
+
 ## Outillage du dépôt
 
 Ce dépôt reprend les règles de mon socle ([Jeeiib/socle-web](https://github.com/Jeeiib/socle-web)), adaptées à Java :
