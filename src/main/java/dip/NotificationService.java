@@ -1,13 +1,20 @@
 package dip;
 
-public class NotificationService {
+import java.util.Objects;
 
-    public String notifyUser(String channel, String message) {
-        if ("email".equalsIgnoreCase(channel)) {
-            return new EmailSender().send(message);
-        } else if ("sms".equalsIgnoreCase(channel)) {
-            return new SmsSender().send(message);
-        }
-        return message;
+/**
+ * Politique de haut niveau : notifier un utilisateur. Elle ne connaît que l'abstraction
+ * {@link MessageSender}, reçue par le constructeur. Le choix entre e-mail et SMS se fait
+ * à l'assemblage, plus dans ce service : il n'y a plus de {@code new} ni de test sur une chaîne.
+ */
+public class NotificationService {
+    private final MessageSender sender;
+
+    public NotificationService(MessageSender sender) {
+        this.sender = Objects.requireNonNull(sender, "Un moyen d'envoi est obligatoire");
+    }
+
+    public String notifyUser(String message) {
+        return sender.send(message);
     }
 }
