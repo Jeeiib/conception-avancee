@@ -1,18 +1,9 @@
 package isp;
 
-public class OldPrinter implements MultiFunctionDevice {
+/** Une vieille imprimante : elle imprime, et c'est tout ce qu'elle promet. */
+public class OldPrinter implements Printable {
     @Override
     public String print(String content) {
         return "printing: " + content;
-    }
-
-    @Override
-    public String scan(String content) {
-        throw new UnsupportedOperationException("OldPrinter cannot scan");
-    }
-
-    @Override
-    public String fax(String content) {
-        throw new UnsupportedOperationException("OldPrinter cannot fax");
     }
 }
